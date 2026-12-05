@@ -3,8 +3,6 @@ using UnityEngine.SceneManagement;
 
 public class ButtonPress : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
     public void Play()
     {
         SceneManager.LoadScene("How To Play");
@@ -12,11 +10,15 @@ public class ButtonPress : MonoBehaviour
 
     public void ReturnToMenu()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         SceneManager.LoadScene("Main Menu");
     }
 
-        public void Continue()
+    public void Continue()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         SceneManager.LoadScene("House");
     }
 }
